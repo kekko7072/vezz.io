@@ -4,6 +4,27 @@ import type { Experience, Education, SkillGroup } from '$lib/types/cv';
 
 export const experiences: Experience[] = [
 	{
+		company: 'Dolomist',
+		role: 'iOS / visionOS Developer · Part-time, remote',
+		period: 'Nov 2023 - Dec 2025',
+		description: 'Building digital solutions for mountain exploration and outdoor activities. I followed the full cycle: analysis, design, prototyping, testing, and release.',
+		technologies: ['Swift', 'SwiftUI', 'iOS', 'visionOS']
+	},
+	{
+		company: 'MINDIT (startup)',
+		role: 'Co-Founder / CTO · Part-time, remote',
+		period: 'Sep 2022 - Mar 2025',
+		description: 'Led research and development as Chief Technology Officer, overseeing both the technical strategy and the product implementation, and coordinating the development team.',
+		technologies: ['Computer Science', 'JavaScript', 'Flutter SDK', 'Node.js']
+	},
+	{
+		company: 'azzurrodigitale',
+		role: 'Research and Development Intern · Padua, on-site',
+		period: 'Sep 2023 - Apr 2024',
+		description: 'Worked on R&D projects combining electronics, mechanics, and software, covering all phases: analysis, design, prototyping, testing, and validation.',
+		technologies: ['Problem solving', 'JavaScript', 'Electronics', 'Prototyping']
+	},
+	{
 		company: 'Amperry (startup)',
 		role: 'Internship Development Team',
 		period: '2021 - Present',
@@ -32,9 +53,15 @@ export const experiences: Experience[] = [
 export const education: Education[] = [
 	{
 		institution: 'University of Padua (ITALY)',
-		degree: 'Mechatronic Engineering',
-		period: '2020 - Present',
-		description: 'Currently studying Mechatronic Engineering - where robots, code, and hardware meet. It\'s as cool as it sounds!'
+		degree: 'Master\'s Degree in Computer Engineering · 89/110',
+		period: 'Completed',
+		description: 'Completed the master\'s degree in Computer Engineering in Padua - from robots and hardware to software, systems and AI.'
+	},
+	{
+		institution: 'University of Padua, Vicenza campus (ITALY)',
+		degree: 'Bachelor\'s Degree in Mechatronic Engineering · 90/110',
+		period: 'From 2020 · Completed',
+		description: 'Completed the bachelor\'s degree in Mechatronic Engineering in Vicenza - where robots, code, and hardware meet.'
 	},
 	{
 		institution: 'Classical High School, Venice, Italy',
