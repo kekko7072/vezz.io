@@ -3,6 +3,7 @@
 	import Hero from '$lib/components/Hero.svelte';
 	import ArticlesSection from '$lib/components/ArticlesSection.svelte';
 	import TalksSection from '$lib/components/TalksSection.svelte';
+	import OpenSourceSection from '$lib/components/OpenSourceSection.svelte';
 	import CVSection from '$lib/components/CVSection.svelte';
 </script>
 
@@ -11,6 +12,7 @@
 <Hero />
 <ArticlesSection />
 <TalksSection />
+<OpenSourceSection />
 <CVSection />
 
 <footer class="footer">

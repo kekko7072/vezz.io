@@ -9,6 +9,7 @@
 		{ id: 'home', label: 'Home' },
 		{ id: 'articles', label: 'Articles' },
 		{ id: 'talks', label: 'Talks' },
+		{ id: 'open-source', label: 'Open Source' },
 		{ id: 'cv', label: 'CV' }
 	];
 
