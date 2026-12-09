@@ -32,9 +32,15 @@ export const experiences: Experience[] = [
 export const education: Education[] = [
 	{
 		institution: 'University of Padua (ITALY)',
-		degree: 'Mechatronic Engineering',
-		period: '2020 - Present',
-		description: 'Currently studying Mechatronic Engineering - where robots, code, and hardware meet. It\'s as cool as it sounds!'
+		degree: 'Master\'s Degree in Computer Engineering · 89/110',
+		period: 'Completed',
+		description: 'Completed the master\'s degree in Computer Engineering in Padua - from robots and hardware to software, systems and AI.'
+	},
+	{
+		institution: 'University of Padua, Vicenza campus (ITALY)',
+		degree: 'Bachelor\'s Degree in Mechatronic Engineering · 90/110',
+		period: 'From 2020 · Completed',
+		description: 'Completed the bachelor\'s degree in Mechatronic Engineering in Vicenza - where robots, code, and hardware meet.'
 	},
 	{
 		institution: 'Classical High School, Venice, Italy',
