@@ -4,6 +4,18 @@ import type { Experience, Education, SkillGroup } from '$lib/types/cv';
 
 export const experiences: Experience[] = [
 	{
+		company: 'Amperry (startup)',
+		role: 'CTO',
+		period: '2021 - Present',
+		description: 'Building cool IoT stuff and mobile apps! I get to work with Flutter, Node.js, and Google Cloud - basically my playground for turning ideas into reality.',
+		technologies: ['Flutter SDK', 'Node.js', 'Google Cloud', 'IoT', 'Mobile Development'],
+		achievements: [
+			'Built the mobile app frontend and part of the IoT backend (yes, I do both!)',
+			'Made different systems talk to each other (integration wizard, that\'s me)',
+			'Helped plan and upgrade the entire software infrastructure (because someone had to do it)'
+		]
+	},
+	{
 		company: 'Dolomist',
 		role: 'iOS / visionOS Developer · Part-time, remote',
 		period: 'Nov 2023 - Dec 2025',
@@ -23,18 +35,6 @@ export const experiences: Experience[] = [
 		period: 'Sep 2023 - Apr 2024',
 		description: 'Worked on R&D projects combining electronics, mechanics, and software, covering all phases: analysis, design, prototyping, testing, and validation.',
 		technologies: ['Problem solving', 'JavaScript', 'Electronics', 'Prototyping']
-	},
-	{
-		company: 'Amperry (startup)',
-		role: 'Internship Development Team',
-		period: '2021 - Present',
-		description: 'Building cool IoT stuff and mobile apps! I get to work with Flutter, Node.js, and Google Cloud - basically my playground for turning ideas into reality.',
-		technologies: ['Flutter SDK', 'Node.js', 'Google Cloud', 'IoT', 'Mobile Development'],
-		achievements: [
-			'Built the mobile app frontend and part of the IoT backend (yes, I do both!)',
-			'Made different systems talk to each other (integration wizard, that\'s me)',
-			'Helped plan and upgrade the entire software infrastructure (because someone had to do it)'
-		]
 	},
 	{
 		company: 'MINDIT (startup)',
@@ -65,7 +65,7 @@ export const education: Education[] = [
 	},
 	{
 		institution: 'Classical High School, Venice, Italy',
-		degree: 'Classical High School Diploma',
+		degree: 'Classical High School Diploma · 90/100',
 		period: '2015 - 2020',
 		description: 'Graduated from classical high school in beautiful Venice. Yes, I can read Latin, but I prefer reading code now.'
 	}
