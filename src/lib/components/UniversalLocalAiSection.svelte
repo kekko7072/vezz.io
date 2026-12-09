@@ -2,12 +2,21 @@
 	import { ECOSYSTEM, PACKAGES } from '$lib/data/universal-local-ai';
 	import EcosystemDiagram from './ula/EcosystemDiagram.svelte';
 	import PackageCard from './ula/PackageCard.svelte';
+	import { onMount } from 'svelte';
+	import { scrollToSection } from '$lib/utils/scroll';
+
+	// The Open Source section (other contributions) is a separate section of the
+	// home page: link to it only when it is on the page.
+	let hasOpenSourceSection = false;
+	onMount(() => {
+		hasOpenSourceSection = document.getElementById('open-source') !== null;
+	});
 </script>
 
 <section id="universal-local-ai" class="section" aria-labelledby="ula-title">
 	<div class="container">
 		<header class="intro">
-			<p class="eyebrow">Open-source ecosystem</p>
+			<p class="eyebrow">Featured open-source project</p>
 			<h2 id="ula-title" class="section-title">{ECOSYSTEM.name}</h2>
 			<p class="tagline">{ECOSYSTEM.tagline}</p>
 			<p class="section-subtitle">
@@ -30,6 +39,13 @@
 				<li><PackageCard {pkg} headingLevel={3} /></li>
 			{/each}
 		</ul>
+
+		{#if hasOpenSourceSection}
+			<p class="more-oss">
+				Universal Local AI is my main open-source project. For my contributions to other projects, see
+				<a href="#open-source" on:click|preventDefault={() => scrollToSection('open-source')}>Open Source</a>.
+			</p>
+		{/if}
 	</div>
 </section>
 
@@ -134,6 +150,28 @@
 		display: grid;
 		grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
 		gap: 2rem;
+	}
+
+	.more-oss {
+		margin-top: 3rem;
+		color: #6e6e73;
+		font-size: 1.0625rem;
+		line-height: 1.6;
+	}
+
+	.more-oss a {
+		color: #0066cc;
+		text-decoration: none;
+		font-weight: 500;
+	}
+
+	.more-oss a:hover {
+		text-decoration: underline;
+	}
+
+	.more-oss a:focus-visible {
+		outline: 2px solid #0066cc;
+		outline-offset: 2px;
 	}
 
 	.sr-only {

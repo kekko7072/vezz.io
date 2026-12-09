@@ -23,7 +23,7 @@
 <main class="page">
 	<div class="container">
 		<header class="hero">
-			<p class="eyebrow">Open-source ecosystem · vezz.io</p>
+			<p class="eyebrow">Featured open-source project · vezz.io</p>
 			<h1 class="title">{ECOSYSTEM.name}</h1>
 			<p class="tagline">{ECOSYSTEM.tagline}</p>
 			<p class="lead">{ECOSYSTEM.description}</p>
