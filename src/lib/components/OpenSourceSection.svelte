@@ -1,11 +1,17 @@
 <script lang="ts">
-	import { contributions, maintainedPackages } from '$lib/data/openSource';
+	import { contributions, mainProject, maintainedPackages } from '$lib/data/openSource';
 </script>
 
 <section id="open-source" class="section">
 	<div class="container">
 		<h2 class="section-title">Open Source</h2>
 		<p class="section-subtitle">Projects I've contributed to, and the packages I maintain.</p>
+
+		<a class="main-project" href={mainProject.href}>
+			<span class="main-project-label">Main project</span>
+			<span class="main-project-name">{mainProject.name} <span aria-hidden="true">→</span></span>
+			<span class="main-project-tagline">{mainProject.tagline}</span>
+		</a>
 
 		{#if contributions.length === 0}
 			<p class="empty-state">New contributions coming soon.</p>
@@ -19,16 +25,21 @@
 							</a>
 						</div>
 						<div class="contribution-details">
-							<h3 class="contribution-project">{contribution.project}</h3>
+							<h3 class="contribution-project">
+								{contribution.project}
+								{#if contribution.role}
+									<span class="contribution-role">{contribution.role}</span>
+								{/if}
+							</h3>
 							<p class="contribution-summary">{contribution.summary}</p>
 							<ul class="pr-list">
-								{#each contribution.pullRequests as pr}
+								{#each contribution.items as item}
 									<li class="pr-item">
-										<a class="pr-link" href={pr.url} target="_blank" rel="noopener noreferrer">
-											<span class="pr-number">#{pr.number}</span>
-											<span class="pr-title">{pr.title}</span>
+										<a class="pr-link" href={item.url} target="_blank" rel="noopener noreferrer">
+											<span class="pr-number">{item.kind === 'issue' ? 'Issue ' : ''}#{item.number}</span>
+											<span class="pr-title">{item.title}</span>
 										</a>
-										<span class="pr-status {pr.status}">{pr.status}</span>
+										<span class="pr-status {item.status}">{item.status}</span>
 									</li>
 								{/each}
 							</ul>
@@ -81,6 +92,44 @@
 		max-width: 600px;
 	}
 
+	.main-project {
+		display: flex;
+		flex-direction: column;
+		gap: 0.375rem;
+		margin-bottom: 4rem;
+		padding: 1.5rem 1.75rem;
+		border: 1px solid #f5f5f7;
+		border-left: 3px solid #0066cc;
+		border-radius: 12px;
+		text-decoration: none;
+		max-width: 720px;
+		transition: border-color 0.2s;
+	}
+
+	.main-project:hover,
+	.main-project:focus {
+		border-color: #0066cc;
+	}
+
+	.main-project-label {
+		font-size: 0.75rem;
+		letter-spacing: 0.02em;
+		text-transform: uppercase;
+		color: #86868b;
+	}
+
+	.main-project-name {
+		font-size: 1.5rem;
+		font-weight: 600;
+		color: #0066cc;
+		letter-spacing: -0.01em;
+	}
+
+	.main-project-tagline {
+		color: #86868b;
+		font-size: 1rem;
+	}
+
 	.contributions-list {
 		display: flex;
 		flex-direction: column;
@@ -118,6 +167,21 @@
 		color: #000000;
 		letter-spacing: -0.01em;
 		margin-bottom: 0.5rem;
+	}
+
+	.contribution-role {
+		display: inline-block;
+		margin-left: 0.5rem;
+		vertical-align: 0.25em;
+		font-size: 0.75rem;
+		font-weight: 400;
+		letter-spacing: 0.02em;
+		text-transform: uppercase;
+		padding: 0.125rem 0.5rem;
+		border-radius: 999px;
+		background: #0066cc;
+		color: #ffffff;
+		white-space: nowrap;
 	}
 
 	.contribution-summary {

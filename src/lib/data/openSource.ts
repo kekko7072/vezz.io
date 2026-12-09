@@ -1,10 +1,11 @@
-export type PullRequestStatus = 'merged' | 'proposed';
+export type ContributionStatus = 'merged' | 'proposed' | 'reported';
 
-export type PullRequest = {
+export type ContributionItem = {
+	kind: 'pr' | 'issue';
 	number: number;
 	title: string;
 	url: string;
-	status: PullRequestStatus;
+	status: ContributionStatus;
 };
 
 export type Contribution = {
@@ -12,7 +13,9 @@ export type Contribution = {
 	repo: string;
 	url: string;
 	summary: string;
-	pullRequests: PullRequest[];
+	/** Optional role in the upstream project, e.g. package maintainer. */
+	role?: string;
+	items: ContributionItem[];
 };
 
 export type MaintainedPackage = {
@@ -21,21 +24,44 @@ export type MaintainedPackage = {
 	description: string;
 };
 
-const pr = (repo: string, number: number, title: string, status: PullRequestStatus = 'merged'): PullRequest => ({
+/** The featured project, which has its own section right after the hero. */
+export const mainProject = {
+	name: 'Universal Local AI',
+	tagline: 'Native AI, any language: on-device inference through the OS APIs, from Flutter, Rust, Python and TypeScript.',
+	href: '/universal-local-ai',
+	repoUrl: 'https://github.com/kekko7072/universal_local_ai'
+};
+
+const pr = (repo: string, number: number, title: string, status: ContributionStatus = 'merged'): ContributionItem => ({
+	kind: 'pr',
 	number,
 	title,
 	url: `https://github.com/${repo}/pull/${number}`,
 	status
 });
 
+const issue = (repo: string, number: number, title: string): ContributionItem => ({
+	kind: 'issue',
+	number,
+	title,
+	url: `https://github.com/${repo}/issues/${number}`,
+	status: 'reported'
+});
+
+/**
+ * Upstream contributions, from `gh search prs/issues --author kekko7072`
+ * outside Kekko's own repos and orgs. Support questions, friends' and
+ * university repos are left out on purpose.
+ */
 export const contributions: Contribution[] = [
 	{
 		project: 'flutter_edge_ai · builtin_ai',
 		repo: 'DenisovAV/flutter_edge_ai',
 		url: 'https://github.com/DenisovAV/flutter_edge_ai',
+		role: 'Package maintainer',
 		summary:
-			'Rebuilt the builtin_ai package on top of flutter_local_ai, wrote its codelab and keep it in sync with new releases.',
-		pullRequests: [
+			'Maintainer of the builtin_ai package: rebuilt it on top of flutter_local_ai, wrote its codelab and keep it in sync with new releases.',
+		items: [
 			pr('DenisovAV/flutter_edge_ai', 951, 'fix(builtin_ai): track web session context overflow'),
 			pr('DenisovAV/flutter_edge_ai', 816, 'chore(builtin_ai): release 0.4.1 with flutter_local_ai 0.4.0'),
 			pr('DenisovAV/flutter_edge_ai', 716, 'chore(builtin_ai): support flutter_local_ai 0.3.0'),
@@ -48,7 +74,7 @@ export const contributions: Contribution[] = [
 		repo: 'nizwar/openvpn_flutter',
 		url: 'https://github.com/nizwar/openvpn_flutter',
 		summary: 'Brought the OpenVPN plugin to macOS and documented the system extension setup.',
-		pullRequests: [
+		items: [
 			pr('nizwar/openvpn_flutter', 152, 'Document macOS system extension setup'),
 			pr('nizwar/openvpn_flutter', 151, 'Add macOS support')
 		]
@@ -57,27 +83,34 @@ export const contributions: Contribution[] = [
 		project: 'Flutter',
 		repo: 'flutter/flutter',
 		url: 'https://github.com/flutter/flutter',
-		summary: 'Proposed an OpenGL/GTK renderer switch to opt out of the Wayland subsurface on Linux.',
-		pullRequests: [
+		summary:
+			'Diagnosed a startup freeze of Flutter apps on Raspberry Pi under Wayland and proposed an OpenGL/GTK renderer switch to work around it.',
+		items: [
 			pr(
 				'flutter/flutter',
 				196530,
 				'[Linux] Add FLUTTER_LINUX_RENDERER=opengl-gtk to opt out of the Wayland subsurface',
 				'proposed'
+			),
+			issue(
+				'flutter/flutter',
+				196529,
+				'[Linux][Wayland] App intermittently freezes at startup on Raspberry Pi (labwc, Mesa V3D)'
 			)
 		]
 	}
 ];
 
+/** Kekko's own open-source packages, other than the Universal Local AI family. */
 export const maintainedPackages: MaintainedPackage[] = [
 	{
-		name: 'flutter_local_ai',
-		url: 'https://github.com/kekko7072/flutter_local_ai',
-		description: 'On-device AI for Flutter through native OS APIs, with zero model downloads.'
+		name: 'dart_typescript_builder',
+		url: 'https://github.com/kekko7072/dart_typescript_builder',
+		description: 'Compiles a Dart package into an npm package with TypeScript declarations, like wasm-pack for Dart.'
 	},
 	{
 		name: 'dart_rl',
-		url: 'https://github.com/kekko7072/dart_rl',
+		url: 'https://pub.dev/packages/dart_rl',
 		description: 'Reinforcement learning algorithms (Q-Learning, SARSA, Expected SARSA) in pure Dart.'
 	},
 	{
