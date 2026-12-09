@@ -2,11 +2,19 @@
 	import { onMount } from 'svelte';
 	import { scrollToSection as scrollToSectionUtil } from '$lib/utils/scroll';
 
-	let activeSection = 'home';
+	/**
+	 * Pages other than the home render links to the home sections instead of
+	 * scrolling, and mark `current` as the active item.
+	 */
+	export let standalone = false;
+	export let current: string | null = null;
+
+	let activeSection = current ?? 'home';
 	let mobileMenuOpen = false;
 
 	const navItems = [
 		{ id: 'home', label: 'Home' },
+		{ id: 'universal-local-ai', label: 'Local AI' },
 		{ id: 'articles', label: 'Articles' },
 		{ id: 'talks', label: 'Talks' },
 		{ id: 'cv', label: 'CV' }
@@ -19,6 +27,8 @@
 	};
 
 	onMount(() => {
+		if (standalone) return;
+
 		const handleScroll = () => {
 			const scrollPosition = window.scrollY + 150; // Offset for fixed nav
 			let currentSection = 'home';
@@ -67,13 +77,19 @@
 
 <nav class="nav">
 	<div class="nav-container">
-		<a href="#home" class="logo" on:click|preventDefault={() => scrollToSection('home')}>
-			vezz.io
-		</a>
-		
-		<button 
-			class="mobile-menu-toggle" 
+		{#if standalone}
+			<a href="/" class="logo">vezz.io</a>
+		{:else}
+			<a href="#home" class="logo" on:click|preventDefault={() => scrollToSection('home')}>
+				vezz.io
+			</a>
+		{/if}
+
+		<button
+			class="mobile-menu-toggle"
 			aria-expanded={mobileMenuOpen}
+			aria-controls="nav-items"
+			aria-label="Menu"
 			on:click={() => mobileMenuOpen = !mobileMenuOpen}
 		>
 			<span class="hamburger-line"></span>
@@ -81,14 +97,24 @@
 			<span class="hamburger-line"></span>
 		</button>
 		
-		<div class="nav-items {mobileMenuOpen ? 'open' : ''}">
+		<div id="nav-items" class="nav-items {mobileMenuOpen ? 'open' : ''}">
 			{#each navItems as item}
+				{#if standalone}
+					<a
+						class="nav-item {activeSection === item.id ? 'active' : ''}"
+						href={item.id === 'universal-local-ai' ? '/universal-local-ai' : `/#${item.id}`}
+						aria-current={activeSection === item.id ? 'page' : undefined}
+					>
+						{item.label}
+					</a>
+				{:else}
 				<button
 					class="nav-item {activeSection === item.id ? 'active' : ''}"
 					on:click={() => scrollToSection(item.id)}
 				>
 					{item.label}
 				</button>
+				{/if}
 			{/each}
 		</div>
 	</div>
@@ -138,6 +164,14 @@
 		font-weight: 400;
 		transition: color 0.2s;
 		position: relative;
+		text-decoration: none;
+		font-family: inherit;
+		display: inline-block;
+	}
+
+	.nav-item:focus-visible {
+		outline: 2px solid #0066cc;
+		outline-offset: 4px;
 	}
 
 	.nav-item:hover {
