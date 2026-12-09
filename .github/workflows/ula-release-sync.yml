@@ -1,0 +1,94 @@
+name: Universal Local AI release sync
+
+# Keeps /universal-local-ai in step with the package registries.
+# When pub.dev, crates.io, PyPI or npm has a newer Universal Local AI release
+# than src/lib/data/universal-local-ai.ts, this opens (or updates) one pull
+# request with the new versions. Merging it deploys the site (deploy.yml).
+#
+# Triggers:
+#   - repository_dispatch "ula-release", sent by kekko7072/universal_local_ai
+#     and the package repositories right after a release;
+#   - a schedule, as a safety net when a dispatch is missed;
+#   - manual runs.
+
+on:
+  repository_dispatch:
+    types: [ula-release]
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: ula-release-sync
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Note the triggering release
+        if: github.event_name == 'repository_dispatch'
+        env:
+          PAYLOAD: ${{ toJSON(github.event.client_payload) }}
+        run: |
+          {
+            echo '## Triggered by a release'
+            echo
+            echo '```json'
+            echo "$PAYLOAD"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Compare the site with the registries
+        id: sync
+        env:
+          ULA_SYNC_SUMMARY: ${{ runner.temp }}/ula-sync.md
+        run: |
+          node scripts/sync-ula-versions.mjs
+          cat "$ULA_SYNC_SUMMARY" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Check that the site still builds
+        if: steps.sync.outputs.changed == 'true'
+        run: |
+          npm ci
+          npm run build
+
+      - name: Write the pull request body
+        if: steps.sync.outputs.changed == 'true'
+        run: |
+          {
+            echo 'Automatic update: a Universal Local AI package has a new release on its registry.'
+            echo
+            cat "${{ runner.temp }}/ula-sync.md"
+            echo
+            echo 'Only versions, the verification date and first-publish status were changed.'
+            echo 'Before merging, check against the released READMEs and changelogs:'
+            echo
+            echo '- [ ] `statusNote`, `highlights` and platform `support` still match the release'
+            echo '- [ ] cross-package notes (e.g. which `rust_local_ai` the Python bindings build on)'
+            echo
+            echo 'Merging deploys the site.'
+          } > "${{ runner.temp }}/pr-body.md"
+
+      - name: Open or update the pull request
+        if: steps.sync.outputs.changed == 'true'
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: chore/ula-release-sync
+          delete-branch: true
+          add-paths: src/lib/data/universal-local-ai.ts
+          commit-message: 'chore(ula): sync package versions (${{ steps.sync.outputs.packages }})'
+          title: 'Universal Local AI: ${{ steps.sync.outputs.packages }}'
+          body-path: ${{ runner.temp }}/pr-body.md
+          labels: universal-local-ai

@@ -1,0 +1,62 @@
+name: Deploy
+
+# Builds the static site and deploys it to Firebase Hosting (project vezz-io)
+# on every push to main, including merged Universal Local AI sync PRs.
+# Pull requests get a temporary preview channel instead.
+#
+# Only Hosting is deployed here. Cloud Functions and Firestore rules/indexes
+# still go out with `npm run deploy` from a trusted machine.
+#
+# Needs the repository secret FIREBASE_SERVICE_ACCOUNT_VEZZ_IO: a service
+# account JSON key with the "Firebase Hosting Admin" role on vezz-io
+# (`firebase init hosting:github` creates it).
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+  checks: write
+  pull-requests: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Build
+        run: |
+          npm ci
+          npm run build
+
+      - name: Deploy to Firebase Hosting (live)
+        if: github.event_name != 'pull_request'
+        uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_VEZZ_IO }}
+          projectId: vezz-io
+          channelId: live
+
+      - name: Deploy a preview channel
+        # Secrets are not available to pull requests from forks.
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.actor != 'github-actions[bot]'
+        uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_VEZZ_IO }}
+          projectId: vezz-io
+          expires: 7d
