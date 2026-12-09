@@ -1,0 +1,286 @@
+<script lang="ts">
+	import Navigation from '$lib/components/Navigation.svelte';
+	import Footer from '$lib/components/Footer.svelte';
+	import EcosystemDiagram from '$lib/components/ula/EcosystemDiagram.svelte';
+	import PackageCard from '$lib/components/ula/PackageCard.svelte';
+	import PlatformMatrix from '$lib/components/ula/PlatformMatrix.svelte';
+	import { ECOSYSTEM, PACKAGES } from '$lib/data/universal-local-ai';
+
+	const verifiedOn = new Date(ECOSYSTEM.verifiedOn).toLocaleDateString('en-US', {
+		year: 'numeric',
+		month: 'long',
+		day: 'numeric'
+	});
+</script>
+
+<svelte:head>
+	<title>{ECOSYSTEM.name}: {ECOSYSTEM.tagline} | vezz.io</title>
+	<meta name="description" content={ECOSYSTEM.description} />
+</svelte:head>
+
+<Navigation standalone current="universal-local-ai" />
+
+<main class="page">
+	<div class="container">
+		<header class="hero">
+			<p class="eyebrow">Open-source ecosystem · vezz.io</p>
+			<h1 class="title">{ECOSYSTEM.name}</h1>
+			<p class="tagline">{ECOSYSTEM.tagline}</p>
+			<p class="lead">{ECOSYSTEM.description}</p>
+			<blockquote class="motto">{ECOSYSTEM.motto}</blockquote>
+			<div class="cta">
+				<a class="cta-primary" href="#packages">See the packages</a>
+				<a class="cta-link" href={ECOSYSTEM.repoUrl} target="_blank" rel="noopener noreferrer">
+					GitHub<span class="sr-only"> (opens in a new tab)</span>
+				</a>
+			</div>
+		</header>
+
+		<section class="block" aria-labelledby="how-title">
+			<h2 id="how-title" class="block-title">How it fits together</h2>
+			<p class="block-lead">
+				Each package speaks its language's idioms. Underneath, they share one vocabulary and talk to the AI
+				the platform already ships, so your app does not bundle a model.
+			</p>
+			<EcosystemDiagram />
+		</section>
+
+		<section class="block" aria-labelledby="principles-title">
+			<h2 id="principles-title" class="block-title">Four principles</h2>
+			<ul class="principles">
+				{#each ECOSYSTEM.principles as principle}
+					<li>
+						<h3>{principle.title}</h3>
+						<p>{principle.text}</p>
+					</li>
+				{/each}
+			</ul>
+		</section>
+
+		<section id="packages" class="block" aria-labelledby="packages-title">
+			<h2 id="packages-title" class="block-title">Packages</h2>
+			<p class="block-lead">
+				Every package is versioned and published on its own, from its own repository.
+			</p>
+			<ul class="packages">
+				{#each PACKAGES as pkg (pkg.slug)}
+					<li><PackageCard {pkg} headingLevel={3} /></li>
+				{/each}
+			</ul>
+		</section>
+
+		<section class="block" aria-labelledby="support-title">
+			<h2 id="support-title" class="block-title">Platform support</h2>
+			<p class="block-lead">
+				Only what each package's own README verifies. A vendor API existing is not the same as support.
+				Availability is still a runtime fact: hardware, OS version, settings and model readiness all matter,
+				so ask the device.
+			</p>
+			<PlatformMatrix />
+			<p class="verified">Checked against each package's README and registry on {verifiedOn}.</p>
+		</section>
+	</div>
+</main>
+
+<Footer />
+
+<style>
+	.page {
+		padding: 8rem 2rem 2rem;
+		background: #ffffff;
+	}
+
+	.container {
+		max-width: 1200px;
+		margin: 0 auto;
+	}
+
+	.hero {
+		margin-bottom: 6rem;
+		animation: slideIn 0.6s ease-out;
+	}
+
+	.eyebrow {
+		font-size: 0.875rem;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: #6e6e73;
+		margin-bottom: 1rem;
+	}
+
+	.title {
+		font-size: 6rem;
+		font-weight: 700;
+		letter-spacing: -0.04em;
+		line-height: 0.9;
+		color: #0066cc;
+		margin-bottom: 1.5rem;
+	}
+
+	.tagline {
+		font-size: 2.5rem;
+		font-weight: 600;
+		letter-spacing: -0.03em;
+		line-height: 1.1;
+		margin-bottom: 1.5rem;
+	}
+
+	.lead {
+		font-size: 1.25rem;
+		line-height: 1.7;
+		max-width: 760px;
+		margin-bottom: 1.5rem;
+	}
+
+	.motto {
+		font-size: 1.125rem;
+		color: #6e6e73;
+		font-style: italic;
+		border-left: 2px solid #0066cc;
+		padding-left: 1rem;
+		margin-bottom: 2.5rem;
+	}
+
+	.cta {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 1.5rem;
+	}
+
+	.cta-primary {
+		display: inline-block;
+		padding: 0.75rem 1.5rem;
+		border-radius: 999px;
+		background: #0066cc;
+		color: #ffffff;
+		text-decoration: none;
+		font-weight: 500;
+		transition: background 0.2s;
+	}
+
+	.cta-primary:hover {
+		background: #004c99;
+	}
+
+	.cta-primary:focus-visible,
+	.cta-link:focus-visible {
+		outline: 2px solid #0066cc;
+		outline-offset: 3px;
+	}
+
+	.cta-link {
+		color: #0066cc;
+		text-decoration: none;
+		font-weight: 500;
+	}
+
+	.cta-link:hover {
+		text-decoration: underline;
+	}
+
+	.block {
+		margin-bottom: 6rem;
+		scroll-margin-top: 80px;
+	}
+
+	.block-title {
+		font-size: 3rem;
+		font-weight: 700;
+		letter-spacing: -0.03em;
+		line-height: 1;
+		color: #0066cc;
+		margin-bottom: 1rem;
+	}
+
+	.block-lead {
+		font-size: 1.125rem;
+		line-height: 1.7;
+		color: #6e6e73;
+		max-width: 720px;
+		margin-bottom: 2.5rem;
+	}
+
+	.principles {
+		list-style: none;
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+		gap: 2.5rem 3rem;
+	}
+
+	.principles h3 {
+		font-size: 1.375rem;
+		font-weight: 600;
+		letter-spacing: -0.01em;
+		margin-bottom: 0.5rem;
+		padding-top: 1rem;
+		border-top: 2px solid #0066cc;
+	}
+
+	.principles p {
+		color: #6e6e73;
+		line-height: 1.65;
+	}
+
+	.packages {
+		list-style: none;
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+		gap: 2rem;
+	}
+
+	.verified {
+		margin-top: 1.5rem;
+		font-size: 0.8125rem;
+		color: #6e6e73;
+	}
+
+	.sr-only {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip: rect(0 0 0 0);
+		white-space: nowrap;
+	}
+
+	@media (max-width: 768px) {
+		.page {
+			padding: 6rem 1rem 1rem;
+		}
+
+		.hero {
+			margin-bottom: 4rem;
+		}
+
+		.title {
+			font-size: 3.25rem;
+		}
+
+		.tagline {
+			font-size: 1.75rem;
+		}
+
+		.lead {
+			font-size: 1.0625rem;
+		}
+
+		.block {
+			margin-bottom: 4rem;
+		}
+
+		.block-title {
+			font-size: 2.25rem;
+		}
+
+		.block-lead {
+			font-size: 1rem;
+			margin-bottom: 1.75rem;
+		}
+
+		.packages {
+			grid-template-columns: 1fr;
+			gap: 1.25rem;
+		}
+	}
+</style>
