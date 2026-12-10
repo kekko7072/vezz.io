@@ -62,17 +62,34 @@
 			{:else if selectedTab === 'education'}
 				<div class="items">
 					{#each education as edu}
-						<div class="item">
-							<div class="item-header">
-								<div>
-									<h3>{edu.degree}</h3>
-									<p class="company">{edu.institution}</p>
-								</div>
-								<span class="period">{edu.period}</span>
-							</div>
-							{#if edu.description}
-								<p class="description">{edu.description}</p>
+						<div class="item education-item">
+							{#if edu.badge}
+								<a class="degree-badge" href={edu.badge.url} target="_blank" rel="noopener noreferrer">
+									<img src={edu.badge.image} alt={edu.badge.alt} width="400" height="400" loading="lazy" />
+									<span>View credential ↗</span>
+								</a>
 							{/if}
+							<div class="education-details">
+								<div class="item-header">
+									<div>
+										<h3>{edu.degree}</h3>
+										<p class="company">{edu.institution}</p>
+									</div>
+									{#if edu.period}<span class="period">{edu.period}</span>{/if}
+								</div>
+								{#if edu.description}
+									<p class="description">{edu.description}</p>
+								{/if}
+								{#if edu.thesis}
+									<p class="description"><strong>Thesis:</strong> {edu.thesis.title}</p>
+									<div class="supervisors">
+										{#if edu.thesis.academicSupervisor}
+											<p>Academic supervisor: {edu.thesis.academicSupervisor}</p>
+										{/if}
+										<p>Company supervisor: {edu.thesis.companySupervisor}</p>
+									</div>
+								{/if}
+							</div>
 						</div>
 					{/each}
 				</div>
@@ -198,6 +215,40 @@
 		margin-bottom: 1rem;
 		flex-wrap: wrap;
 		gap: 1rem;
+	}
+
+	.education-item {
+		display: flex;
+		align-items: flex-start;
+		gap: 2rem;
+		flex-wrap: wrap;
+	}
+
+	.education-details {
+		flex: 1 1 280px;
+		min-width: 0;
+	}
+
+	.degree-badge {
+		width: 180px;
+		max-width: 100%;
+		flex-shrink: 0;
+		color: #0066cc;
+		text-align: center;
+		font-size: 0.875rem;
+		text-underline-offset: 3px;
+	}
+
+	.degree-badge img {
+		display: block;
+		width: 100%;
+		height: auto;
+		margin-bottom: 0.75rem;
+	}
+
+	.supervisors {
+		color: #515154;
+		line-height: 1.6;
 	}
 
 	.item h3 {

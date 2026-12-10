@@ -55,13 +55,32 @@ export const education: Education[] = [
 		institution: 'University of Padua (ITALY)',
 		degree: 'Master\'s Degree in Computer Engineering · 89/110',
 		period: 'Completed',
-		description: 'Completed the master\'s degree in Computer Engineering in Padua - from robots and hardware to software, systems and AI.'
+		description: 'Completed the master\'s degree in Computer Engineering in Padua - from robots and hardware to software, systems and AI.',
+		badge: {
+			image: '/images/education/computer-engineering-masters.png',
+			url: 'https://openbadges.bestr.it/public/assertions/J04WVPg1QPGeFB7VXUOU8A',
+			alt: 'University of Padua — Computer Engineering master’s degree badge'
+		},
+		thesis: {
+			title: 'EBL: Reinforcement Learning Based Battery Life Extension in Shared Power-Bank Fleets',
+			companySupervisor: 'Ing. Marco Barbetta'
+		}
 	},
 	{
 		institution: 'University of Padua, Vicenza campus (ITALY)',
 		degree: 'Bachelor\'s Degree in Mechatronic Engineering · 90/110',
 		period: 'From 2020 · Completed',
-		description: 'Completed the bachelor\'s degree in Mechatronic Engineering in Vicenza - where robots, code, and hardware meet.'
+		description: 'Completed the bachelor\'s degree in Mechatronic Engineering in Vicenza - where robots, code, and hardware meet.',
+		badge: {
+			image: '/images/education/mechatronic-engineering-bachelors.png',
+			url: 'https://openbadges.bestr.it/public/assertions/J04WVPg1QPGeFB7VXUOU8A',
+			alt: 'University of Padua — Ingegneria Meccatronica bachelor’s degree badge'
+		},
+		thesis: {
+			title: 'Caratterizzazione dell’Impedenza di Uscita in Batterie di Ultima Generazione tramite Analisi LCR',
+			academicSupervisor: 'Prof. Alessandro Sona',
+			companySupervisor: 'Ing. Marco Barbetta'
+		}
 	},
 	{
 		institution: 'Classical High School, Venice, Italy',

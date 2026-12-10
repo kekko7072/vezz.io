@@ -12,8 +12,10 @@ export interface Experience {
 export interface Education {
 	institution: string;
 	degree: string;
-	period: string;
+	period?: string;
 	description?: string;
+	badge?: { image: string; url: string; alt: string };
+	thesis?: { title: string; academicSupervisor?: string; companySupervisor: string };
 }
 
 export interface SkillGroup {
