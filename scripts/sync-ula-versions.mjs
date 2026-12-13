@@ -19,6 +19,22 @@ const dryRun = process.argv.includes('--dry-run');
 /** Packages tracked on a registry, keyed by their `name` in the data file. */
 const TRACKED = [
 	{
+		name: 'dart_local_ai',
+		registry: 'pub.dev',
+		url: 'https://pub.dev/packages/dart_local_ai',
+		latest: async () => {
+			const data = await getJson('https://pub.dev/api/packages/dart_local_ai', { allow404: true });
+			if (!data?.latest?.version) return;
+			const publisher = await getJson('https://pub.dev/api/packages/dart_local_ai/publisher', {
+				allow404: true
+			});
+			if (publisher?.publisherId !== 'vezz.io') {
+				throw new Error('Dart package is not published by the verified vezz.io publisher');
+			}
+			return data.latest.version;
+		}
+	},
+	{
 		name: 'flutter_local_ai',
 		registry: 'pub.dev',
 		url: 'https://pub.dev/packages/flutter_local_ai',
@@ -120,7 +136,18 @@ async function main() {
 
 		if (!firstPublish && current && compareVersions(latest, current) <= 0) continue;
 
-		block = replaceOnce(block, /(\n\t\tversion: ')[^']+(')/, `$1${latest}$2`, `${pkg.name} version`);
+		if (current) {
+			block = replaceOnce(block, /(\n\t\tversion: ')[^']+(')/, `$1${latest}$2`, `${pkg.name} version`);
+		} else if (firstPublish && pkg.name === 'dart_local_ai') {
+			block = replaceOnce(
+				block,
+				/(\n\t\tstatus: '[^']+',)/,
+				() => "\n\t\tstatus: 'planned',\n\t\tversion: '" + latest + "',",
+				"planned Dart status"
+			);
+		} else {
+			throw new Error("Missing version field for " + pkg.name);
+		}
 
 		if (pkg.name === 'rust_local_ai') {
 			const minor = latest.split('.').slice(0, 2).join('.');
