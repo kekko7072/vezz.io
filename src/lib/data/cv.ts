@@ -83,10 +83,10 @@ export const education: Education[] = [
 		}
 	},
 	{
-		institution: 'Classical High School, Venice, Italy',
+		institution: 'Liceo Classico R. Franchetti, Venezia',
 		degree: 'Classical High School Diploma',
 		period: '2015 - 2020',
-		description: 'Graduated from classical high school in beautiful Venice. Yes, I can read Latin, but I prefer reading code now.'
+		description: 'I can read Latin and Ancient Greek, but I prefer reading code.'
 	}
 ];
 

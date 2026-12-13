@@ -7,7 +7,7 @@
 
 <section id="cv" class="section">
 	<div class="container">
-		<h2 class="section-title">Curriculum Vitae</h2>
+		<h2 class="section-title">Curriculum</h2>
 		<p class="section-subtitle">The journey so far (and it's just getting started!)</p>
 
 		<div class="tabs">
@@ -111,7 +111,7 @@
 
 		<div class="download-section">
 			<a href="/Francesco%20Vezzani.pdf.webp" download="Francesco-Vezzani-CV.pdf.webp" class="download-btn" target="_blank" rel="noopener noreferrer">
-				Download CV
+				Download Curriculum
 			</a>
 		</div>
 	</div>
