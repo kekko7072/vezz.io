@@ -15,6 +15,31 @@ import { fileURLToPath } from 'node:url';
 
 const DATA_FILE = fileURLToPath(new URL('../src/lib/data/universal-local-ai.ts', import.meta.url));
 const dryRun = process.argv.includes('--dry-run');
+const approvalPath = process.env.ULA_APPROVED_README;
+const rowName = /^\w[\w_]*$/;
+
+function approvedVersions(readme) {
+	const chunks = readme.split('<!-- registry-status:start -->');
+	if (chunks.length !== 2) throw new Error('Umbrella registry table start marker missing or duplicated');
+	const parts = chunks[1].split('<!-- registry-status:end -->');
+	if (parts.length !== 2) throw new Error('Umbrella registry table end marker missing or duplicated');
+	const versions = new Map();
+	for (const line of parts[0].split('\n')) {
+		const cells = line.split('|');
+		if (cells.length !== 6) continue;
+		const name = cells[2].trim().replace(/^`|`$/g, '');
+		if (!rowName.test(name) || !TRACKED.some((p) => p.name === name)) continue;
+		if (versions.has(name)) throw new Error('Duplicate approved registry row: ' + name);
+		versions.set(name, cells[4].trim());
+	}
+	for (const p of TRACKED) {
+		const version = versions.get(p.name);
+		if (!version || (!isStable(version) && !['Planned', 'Prepared'].includes(version))) {
+			throw new Error('Missing or invalid approved registry row: ' + p.name);
+		}
+	}
+	return versions;
+}
 
 /** Packages tracked on a registry, keyed by their `name` in the data file. */
 const TRACKED = [
@@ -112,6 +137,7 @@ function replaceOnce(block, pattern, replacement, what) {
 async function main() {
 	let source = await readFile(DATA_FILE, 'utf8');
 	const changes = [];
+	const approved = approvalPath ? approvedVersions(await readFile(approvalPath, 'utf8')) : null;
 	const warnings = [];
 
 	for (const pkg of TRACKED) {
@@ -125,6 +151,11 @@ async function main() {
 		if (!latest) continue; // Not published yet.
 		if (!isStable(latest)) {
 			warnings.push(`${pkg.name}: ignoring non-stable ${latest}`);
+			continue;
+		}
+
+		if (approved && latest !== approved.get(pkg.name)) {
+			warnings.push(pkg.name + ': ' + latest + ' is not the version approved in the umbrella README');
 			continue;
 		}
 
@@ -190,7 +221,7 @@ async function main() {
 
 	const lines = [];
 	if (changes.length === 0) {
-		lines.push('Universal Local AI: the site already shows the latest registry versions.');
+		lines.push(warnings.length ? 'Universal Local AI: no eligible site updates.' : 'Universal Local AI: the site already shows the latest registry versions.');
 	} else {
 		lines.push('| Package | Registry | Site | Registry latest |', '|---|---|---|---|');
 		for (const c of changes) {

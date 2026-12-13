@@ -6,7 +6,7 @@ name: Universal Local AI release sync
 # request with the new versions. Merging it deploys the site (deploy.yml).
 #
 # Triggers:
-#   - repository_dispatch "ula-release", sent by kekko7072/universal_local_ai
+#   - repository_dispatch "ula-release", sent after the umbrella README is merged
 #     and the package repositories right after a release;
 #   - a schedule, as a safety net when a dispatch is missed;
 #   - manual runs.
@@ -54,7 +54,11 @@ jobs:
         id: sync
         env:
           ULA_SYNC_SUMMARY: ${{ runner.temp }}/ula-sync.md
+          ULA_APPROVED_README: ${{ runner.temp }}/ula-approved-readme.md
         run: |
+          curl --fail --silent --show-error --retry 3 --max-time 30 \
+            --output "$ULA_APPROVED_README" \
+            https://raw.githubusercontent.com/kekko7072/universal_local_ai/main/README.md
           node scripts/sync-ula-versions.mjs
           cat "$ULA_SYNC_SUMMARY" >> "$GITHUB_STEP_SUMMARY"
 
