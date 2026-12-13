@@ -12,7 +12,7 @@ export const ECOSYSTEM = {
 		'An open-source ecosystem that makes local and operating-system-native AI accessible from the languages and frameworks developers already use. Instead of learning a different native AI API for every platform, use an idiomatic library for your ecosystem.',
 	repoUrl: 'https://github.com/kekko7072/universal_local_ai',
 	/** Date the versions and statuses below were last checked against the registries. */
-	verifiedOn: '2026-12-09',
+	verifiedOn: '2026-12-13',
 	principles: [
 		{
 			title: 'Universal',
@@ -109,7 +109,7 @@ export const PACKAGES: LocalAiPackage[] = [
 		summary:
 			'One Dart API for the AI built into iOS, macOS, Android, Windows and Chrome: text generation, streaming, structured output, tool calls and generative UI.',
 		status: 'published',
-		version: '0.4.1',
+		version: '0.5.0',
 		statusNote: 'Published on pub.dev, with automatic GitHub releases.',
 		registry: { name: 'pub.dev', url: 'https://pub.dev/packages/flutter_local_ai' },
 		repoUrl: 'https://github.com/kekko7072/flutter_local_ai',
