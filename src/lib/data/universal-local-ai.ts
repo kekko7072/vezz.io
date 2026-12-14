@@ -12,7 +12,7 @@ export const ECOSYSTEM = {
 		'An open-source ecosystem that makes local and operating-system-native AI accessible from the languages and frameworks developers already use. Instead of learning a different native AI API for every platform, use an idiomatic library for your ecosystem.',
 	repoUrl: 'https://github.com/kekko7072/universal_local_ai',
 	/** Date the versions and statuses below were last checked against the registries. */
-	verifiedOn: '2026-12-13',
+	verifiedOn: '2026-12-14',
 	principles: [
 		{
 			title: 'Universal',
@@ -109,7 +109,7 @@ export const PACKAGES: LocalAiPackage[] = [
 		summary:
 			'One Dart API for the AI built into iOS, macOS, Android, Windows and Chrome: text generation, streaming, structured output, tool calls and generative UI.',
 		status: 'published',
-		version: '0.5.0',
+		version: '0.6.0',
 		statusNote: 'Published on pub.dev, with automatic GitHub releases.',
 		registry: { name: 'pub.dev', url: 'https://pub.dev/packages/flutter_local_ai' },
 		repoUrl: 'https://github.com/kekko7072/flutter_local_ai',
@@ -173,7 +173,7 @@ await model.close();`
 		summary:
 			'A unified async Rust interface to the AI provided or managed by the operating system. It never silently downloads a model or starts an inference service.',
 		status: 'published',
-		version: '0.2.1',
+		version: '0.3.0',
 		statusNote: 'Published on crates.io. Native core for the Python bindings.',
 		registry: { name: 'crates.io', url: 'https://crates.io/crates/rust_local_ai' },
 		repoUrl: 'https://github.com/kekko7072/rust_local_ai',
@@ -183,7 +183,7 @@ await model.close();`
 			language: 'toml',
 			label: 'Cargo.toml',
 			code: `[dependencies]
-rust_local_ai = "0.2"
+rust_local_ai = "0.3"
 tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
 futures-util = "0.3"`
 		},
@@ -249,7 +249,7 @@ async fn main() -> rust_local_ai::Result<()> {
 		summary:
 			'Typed async and sync Python bindings over rust_local_ai, built with PyO3. Every backend and safety rule is implemented once, in Rust.',
 		status: 'published',
-		version: '0.1.1',
+		version: '0.2.1',
 		statusNote: 'Published on PyPI, built on rust_local_ai 0.2.1.',
 		registry: { name: 'PyPI', url: 'https://pypi.org/project/python-local-ai/' },
 		repoUrl: 'https://github.com/kekko7072/python_local_ai',
