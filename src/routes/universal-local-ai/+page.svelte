@@ -4,7 +4,7 @@
 	import EcosystemDiagram from '$lib/components/ula/EcosystemDiagram.svelte';
 	import PackageCard from '$lib/components/ula/PackageCard.svelte';
 	import PlatformMatrix from '$lib/components/ula/PlatformMatrix.svelte';
-	import { ECOSYSTEM, PACKAGES } from '$lib/data/universal-local-ai';
+	import { ECOSYSTEM, PACKAGES, UPDATE_STEPS } from '$lib/data/universal-local-ai';
 
 	const verifiedOn = new Date(ECOSYSTEM.verifiedOn).toLocaleDateString('en-US', {
 		year: 'numeric',
@@ -36,13 +36,46 @@
 			</div>
 		</header>
 
+		<section class="block" aria-labelledby="idea-title">
+			<h2 id="idea-title" class="block-title">The idea</h2>
+			<div class="prose">
+				<p>
+					Apple, Google, Microsoft and Canonical now offer AI models that run on the device. Each has its own
+					API, its own language and its own rules about when the model is ready. Supporting all of them means
+					writing the same feature several times.
+				</p>
+				<p>
+					Universal Local AI does that work once. You install the package for your language and get the same
+					concepts everywhere: is a model available, what can it do, open a session, stream an answer. Inference
+					stays native, so the packages add only a thin layer on top.
+				</p>
+			</div>
+		</section>
+
 		<section class="block" aria-labelledby="how-title">
 			<h2 id="how-title" class="block-title">How it fits together</h2>
 			<p class="block-lead">
-				Each package speaks its language's idioms. Underneath, they share one vocabulary and talk to the AI
-				the platform already ships, so your app does not bundle a model.
+				Shared behaviour belongs in one Rust core. A platform keeps its own bridge only where that is shorter or
+				keeps features the core cannot reach, such as Apple's Private Cloud Compute. Dashed names do
+				not take that route in a public release yet.
 			</p>
 			<EcosystemDiagram />
+		</section>
+
+		<section class="block" aria-labelledby="updates-title">
+			<h2 id="updates-title" class="block-title">Change it once</h2>
+			<p class="block-lead">
+				Packages release on their own schedule, but a fix in the core does not have to be written again for each
+				of them.
+			</p>
+			<ol class="steps">
+				{#each UPDATE_STEPS as step}
+					<li>
+						<h3>{step.title}</h3>
+						<p>{step.text}</p>
+					</li>
+				{/each}
+			</ol>
 		</section>
 
 		<section class="block" aria-labelledby="principles-title">
@@ -199,6 +232,45 @@
 		color: #6e6e73;
 		max-width: 720px;
 		margin-bottom: 2.5rem;
+	}
+
+	.prose {
+		max-width: 720px;
+		font-size: 1.125rem;
+		line-height: 1.7;
+	}
+
+	.prose p + p {
+		margin-top: 1.25rem;
+	}
+
+	.steps {
+		list-style: none;
+		counter-reset: step;
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+		gap: 2rem;
+	}
+
+	.steps li {
+		counter-increment: step;
+	}
+
+	.steps h3 {
+		font-size: 1.25rem;
+		font-weight: 600;
+		letter-spacing: -0.01em;
+		margin-bottom: 0.5rem;
+	}
+
+	.steps h3::before {
+		content: counter(step) '. ';
+		color: #0066cc;
+	}
+
+	.steps p {
+		color: #6e6e73;
+		line-height: 1.65;
 	}
 
 	.principles {

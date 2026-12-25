@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { PACKAGES } from '$lib/data/universal-local-ai';
+	import { PACKAGES, ROUTES, ROUTE_STATE_LABELS } from '$lib/data/universal-local-ai';
 
 	/** Native AI the packages talk to, grouped as in the README diagram. */
 	const nativeLayers = [
@@ -19,8 +19,8 @@
 
 <figure class="diagram" aria-labelledby="ula-diagram-caption">
 	<figcaption id="ula-diagram-caption" class="sr-only">
-		Diagram: your language's package calls the Universal Local AI layer, which talks to the AI built into
-		each platform.
+		Diagram: your language's package takes one of three routes (the shared Rust core, a native bridge or the
+		browser API) to the AI built into each platform.
 	</figcaption>
 
 	<div class="tier">
@@ -51,9 +51,28 @@
 
 	<div class="connector" aria-hidden="true"></div>
 
-	<div class="layer">
-		<span class="layer-name">Local AI layer</span>
-		<span class="layer-sub">availability · capabilities · sessions · streaming · typed errors</span>
+	<div class="tier">
+		<p class="tier-label">The shortest route to native AI</p>
+		<ul class="routes">
+			{#each ROUTES as route, index}
+				<li class="route" class:core={index === 0}>
+					<span class="route-name">{route.name}</span>
+					<span class="route-role">{route.role}</span>
+					<span class="route-label">Used by</span>
+					<ul class="users">
+						{#each route.usedBy as user}
+							<li class:next={user.state !== 'today'}>
+								{user.name}{#if user.state !== 'today'}<span class="state"
+										>{ROUTE_STATE_LABELS[user.state]}</span
+									>{/if}
+							</li>
+						{/each}
+					</ul>
+					<span class="route-label">Reaches</span>
+					<span class="route-reach">{route.reaches}</span>
+				</li>
+			{/each}
+		</ul>
 	</div>
 
 	<div class="connector" aria-hidden="true"></div>
@@ -175,26 +194,83 @@
 		transform: translateX(-50%) rotate(45deg);
 	}
 
-	.layer {
-		display: flex;
-		flex-direction: column;
-		align-items: center;
-		gap: 0.35rem;
-		padding: 1.25rem 1.5rem;
-		border-radius: 8px;
-		background: #0066cc;
-		color: #ffffff;
-		text-align: center;
+	.routes {
+		list-style: none;
+		display: grid;
+		grid-template-columns: 1.3fr 1fr 1fr;
+		gap: 0.75rem;
 	}
 
-	.layer-name {
+	.route {
+		display: flex;
+		flex-direction: column;
+		gap: 0.5rem;
+		padding: 1.5rem;
+		border-radius: 8px;
+		border: 1px solid #0066cc;
+		background: #ffffff;
+	}
+
+	.route-name {
 		font-size: 1.375rem;
 		font-weight: 700;
 		letter-spacing: -0.02em;
+		color: #0066cc;
 	}
 
-	.layer-sub {
+	.route-role {
+		line-height: 1.55;
+		color: #1d1d1f;
+	}
+
+	.route-label {
+		margin-top: 0.5rem;
+		font-size: 0.8125rem;
+		color: #6e6e73;
+	}
+
+	.route-reach {
+		font-weight: 500;
+	}
+
+	.users {
+		list-style: none;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.4rem;
+	}
+
+	.users li {
+		padding: 0.25rem 0.65rem;
+		border-radius: 6px;
+		border: 1px solid currentColor;
 		font-size: 0.875rem;
+		color: #0066cc;
+	}
+
+	.users li.next {
+		border-style: dashed;
+		color: #6e6e73;
+	}
+
+	.state {
+		margin-left: 0.4rem;
+		font-size: 0.75rem;
+	}
+
+	.route.core {
+		background: #0066cc;
+	}
+
+	.route.core .route-name,
+	.route.core .route-role,
+	.route.core .route-reach,
+	.route.core .users li {
+		color: #ffffff;
+	}
+
+	.route.core .route-label,
+	.route.core .users li.next {
 		color: #e6f0fa;
 	}
 
@@ -229,12 +305,12 @@
 			font-size: 0.75rem;
 		}
 
-		.layer-name {
-			font-size: 1.125rem;
+		.routes {
+			grid-template-columns: 1fr;
 		}
 
-		.layer-sub {
-			font-size: 0.8125rem;
+		.route {
+			padding: 1.25rem;
 		}
 	}
 </style>

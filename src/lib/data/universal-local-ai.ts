@@ -12,7 +12,7 @@ export const ECOSYSTEM = {
 		'An open-source ecosystem that makes local and operating-system-native AI accessible from the languages and frameworks developers already use. Instead of learning a different native AI API for every platform, use an idiomatic library for your ecosystem.',
 	repoUrl: 'https://github.com/kekko7072/universal_local_ai',
 	/** Date the versions and statuses below were last checked against the registries. */
-	verifiedOn: '2026-12-14',
+	verifiedOn: '2026-12-25',
 	principles: [
 		{
 			title: 'Universal',
@@ -32,6 +32,79 @@ export const ECOSYSTEM = {
 		}
 	]
 } as const;
+
+/** Whether a package takes a route today, will once released, or is planned to. */
+export type RouteState = 'today' | 'unreleased' | 'planned';
+
+export type Route = {
+	name: string;
+	role: string;
+	reaches: string;
+	usedBy: { name: string; state: RouteState }[];
+};
+
+/**
+ * How packages reach native AI. Mark a package `today` only once a public
+ * release takes that route.
+ */
+export const ROUTES: Route[] = [
+	{
+		name: 'Rust core',
+		role: 'Where shared behaviour lives: sessions, streaming, cancellation, errors and safety rules.',
+		reaches: 'macOS, Windows, Ubuntu and local servers',
+		usedBy: [
+			{ name: 'Rust', state: 'today' },
+			{ name: 'Python', state: 'today' },
+			{ name: 'Node.js', state: 'unreleased' },
+			{ name: 'Dart', state: 'planned' },
+			{ name: 'Flutter on Windows and Linux', state: 'planned' }
+		]
+	},
+	{
+		name: 'Native bridges',
+		role: 'Swift for Apple and Kotlin for Android, where the vendor API only exists in that language.',
+		reaches: 'iOS, macOS and Android',
+		usedBy: [
+			{ name: 'Flutter', state: 'today' },
+			{ name: 'One Swift library shared with the Rust core', state: 'planned' }
+		]
+	},
+	{
+		name: 'Browser API',
+		role: 'Chrome already offers a JavaScript API, so these packages call it directly.',
+		reaches: 'Chrome',
+		usedBy: [
+			{ name: 'TypeScript', state: 'unreleased' },
+			{ name: 'Flutter on the web', state: 'today' }
+		]
+	}
+];
+
+export const ROUTE_STATE_LABELS: Record<RouteState, string> = {
+	today: 'today',
+	unreleased: 'not released yet',
+	planned: 'planned'
+};
+
+/** How one change reaches every package built on the core. */
+export const UPDATE_STEPS = [
+	{
+		title: 'A platform changes',
+		text: 'Windows is replacing Phi Silica with Aion Instruct, for example.'
+	},
+	{
+		title: 'The core changes once',
+		text: 'The adapter in Rust is updated and tested on macOS, Windows and Linux.'
+	},
+	{
+		title: 'The bridge carries it',
+		text: 'Node.js uses a small JSON bridge that Dart will share, so a new feature needs no new native function there. Python binds the core directly.'
+	},
+	{
+		title: 'Each package ships it',
+		text: 'A package moves to the new core, runs its own tests and releases when it is ready.'
+	}
+];
 
 /** Release state of a package. */
 export type PackageStatus = 'published' | 'prepared' | 'planned';
@@ -109,7 +182,7 @@ export const PACKAGES: LocalAiPackage[] = [
 		summary:
 			'One Dart API for the AI built into iOS, macOS, Android, Windows and Chrome: text generation, streaming, structured output, tool calls and generative UI.',
 		status: 'published',
-		version: '0.6.0',
+		version: '0.6.1',
 		statusNote: 'Published on pub.dev, with automatic GitHub releases.',
 		registry: { name: 'pub.dev', url: 'https://pub.dev/packages/flutter_local_ai' },
 		repoUrl: 'https://github.com/kekko7072/flutter_local_ai',
@@ -155,7 +228,7 @@ await model.close();`
 			{
 				platform: 'windows',
 				level: 'beta',
-				backend: 'Windows AI Foundry',
+				backend: 'Windows language model',
 				note: 'Compiles in CI; inference unverified on a qualifying device'
 			},
 			{
@@ -211,7 +284,7 @@ async fn main() -> rust_local_ai::Result<()> {
 		},
 		highlights: [
 			'Prefers OS-native AI, then distribution-managed AI, then an explicitly configured local provider.',
-			'model.prepare() is the only call that may start a model download (Phi Silica), after the user agrees.',
+			'model.prepare() is the only call that may start a model download (on Windows), after the user agrees.',
 			'Typed errors and capability checks: absent features return UnsupportedCapability instead of failing silently.',
 			'Optional features: testing (deterministic FakeBackend), genui and a2ui.'
 		],
@@ -225,7 +298,7 @@ async fn main() -> rust_local_ai::Result<()> {
 			{
 				platform: 'windows',
 				level: 'beta',
-				backend: 'Phi Silica (Windows App SDK)',
+				backend: 'Windows language model (Windows App SDK)',
 				note: 'Copilot+ PC or supported GPU, 25H2+, packaged app'
 			},
 			{
@@ -250,7 +323,7 @@ async fn main() -> rust_local_ai::Result<()> {
 			'Typed async and sync Python bindings over rust_local_ai, built with PyO3. Every backend and safety rule is implemented once, in Rust.',
 		status: 'published',
 		version: '0.2.1',
-		statusNote: 'Published on PyPI, built on rust_local_ai 0.2.1.',
+		statusNote: 'Published on PyPI, built on rust_local_ai 0.3.',
 		registry: { name: 'PyPI', url: 'https://pypi.org/project/python-local-ai/' },
 		repoUrl: 'https://github.com/kekko7072/python_local_ai',
 		license: 'MIT or Apache-2.0',
@@ -285,7 +358,7 @@ else:
 			{
 				platform: 'windows',
 				level: 'beta',
-				backend: 'Phi Silica',
+				backend: 'Windows language model',
 				note: 'Needs package identity: a plain python.exe reports provider_not_installed'
 			},
 			{
@@ -309,8 +382,8 @@ else:
 		summary:
 			'One npm package with an entry point per framework: plain TypeScript, React, Vue, Svelte and Next.js. Frameworks are optional peer dependencies.',
 		status: 'prepared',
-		version: '0.1.0',
-		statusNote: 'Release 0.1.0 prepared; not yet published on npm.',
+		version: '0.2.0',
+		statusNote: 'Release 0.2.0 prepared; not yet published on npm.',
 		registry: { name: 'npm' },
 		repoUrl: 'https://github.com/kekko7072/typescript_local_ai',
 		license: 'MIT',
@@ -330,6 +403,7 @@ else:
 			'Entry points: typescript_local_ai, /react, /vue, /svelte, /next (server route handlers) and /testing.',
 			'Installing never pulls in React, Vue or Svelte: each subpath imports only its own framework.',
 			'Capabilities are reported only when the adapter really bridges them.',
+			'On Node, the separate @typescript_local_ai/native addon runs the shared Rust core. Browser apps never download it.',
 			'The /next subpath replaces the previously planned next_local_ai package.'
 		],
 		support: [
@@ -343,7 +417,7 @@ else:
 				platform: 'node',
 				level: 'pending',
 				backend: 'Node.js native addon over rust_local_ai',
-				note: 'Adapter exists; the addon is not published, so Node reports unavailable'
+				note: 'Written and tested on macOS against a local server; waiting for its first npm release'
 			}
 		]
 	},
