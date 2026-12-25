@@ -50,6 +50,15 @@ Production articles are loaded through `/api/articles`, backed by Firebase Funct
 
 See [docs/articles-backend.md](docs/articles-backend.md) for setup, import, deploy, MCP configuration, and the Postiz-to-article workflow.
 
+### Files for AI assistants
+
+`/llms.txt` and `/skill.md` are generated at build time from `src/lib/data` and
+`src/lib/constants`, by `src/lib/server/ai-docs.ts`.
+`/universal-local-ai/llms.txt` and `/universal-local-ai/skill.md` are copied at
+build time from the `main` branch of
+[universal_local_ai](https://github.com/kekko7072/universal_local_ai); edit them
+there. The build fails if they cannot be read.
+
 ## Customization
 
 ### Update Your Information

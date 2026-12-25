@@ -112,6 +112,18 @@
 			<PlatformMatrix />
 			<p class="verified">Checked against each package's README and registry on {verifiedOn}.</p>
 		</section>
+
+		<section class="block" aria-labelledby="assistants-title">
+			<h2 id="assistants-title" class="block-title">For AI assistants</h2>
+			<p class="block-lead">
+				Give your coding assistant the skill and it can pick the right package, install it and check
+				availability properly. The index links to the full documentation.
+			</p>
+			<div class="cta">
+				<a class="cta-primary" href="/universal-local-ai/skill.md" data-sveltekit-reload>Open the skill</a>
+				<a class="cta-link" href="/universal-local-ai/llms.txt" data-sveltekit-reload>llms.txt</a>
+			</div>
+		</section>
 	</div>
 </main>
 

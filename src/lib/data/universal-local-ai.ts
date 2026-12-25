@@ -55,7 +55,7 @@ export const ROUTES: Route[] = [
 		usedBy: [
 			{ name: 'Rust', state: 'today' },
 			{ name: 'Python', state: 'today' },
-			{ name: 'Node.js', state: 'unreleased' },
+			{ name: 'Node.js', state: 'today' },
 			{ name: 'Dart', state: 'planned' },
 			{ name: 'Flutter on Windows and Linux', state: 'planned' }
 		]
@@ -74,7 +74,7 @@ export const ROUTES: Route[] = [
 		role: 'Chrome already offers a JavaScript API, so these packages call it directly.',
 		reaches: 'Chrome',
 		usedBy: [
-			{ name: 'TypeScript', state: 'unreleased' },
+			{ name: 'TypeScript', state: 'today' },
 			{ name: 'Flutter on the web', state: 'today' }
 		]
 	}
@@ -182,7 +182,7 @@ export const PACKAGES: LocalAiPackage[] = [
 		summary:
 			'One Dart API for the AI built into iOS, macOS, Android, Windows and Chrome: text generation, streaming, structured output, tool calls and generative UI.',
 		status: 'published',
-		version: '0.6.1',
+		version: '0.6.2',
 		statusNote: 'Published on pub.dev, with automatic GitHub releases.',
 		registry: { name: 'pub.dev', url: 'https://pub.dev/packages/flutter_local_ai' },
 		repoUrl: 'https://github.com/kekko7072/flutter_local_ai',
@@ -246,8 +246,8 @@ await model.close();`
 		summary:
 			'A unified async Rust interface to the AI provided or managed by the operating system. It never silently downloads a model or starts an inference service.',
 		status: 'published',
-		version: '0.3.0',
-		statusNote: 'Published on crates.io. Native core for the Python bindings.',
+		version: '0.4.0',
+		statusNote: 'Published on crates.io. Native core for the Python and Node.js packages.',
 		registry: { name: 'crates.io', url: 'https://crates.io/crates/rust_local_ai' },
 		repoUrl: 'https://github.com/kekko7072/rust_local_ai',
 		docsUrl: 'https://docs.rs/rust_local_ai',
@@ -256,7 +256,7 @@ await model.close();`
 			language: 'toml',
 			label: 'Cargo.toml',
 			code: `[dependencies]
-rust_local_ai = "0.3"
+rust_local_ai = "0.4"
 tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
 futures-util = "0.3"`
 		},
@@ -381,13 +381,13 @@ else:
 		ecosystem: 'TypeScript',
 		summary:
 			'One npm package with an entry point per framework: plain TypeScript, React, Vue, Svelte and Next.js. Frameworks are optional peer dependencies.',
-		status: 'prepared',
+		status: 'published',
 		version: '0.2.0',
-		statusNote: 'Release 0.2.0 prepared; not yet published on npm.',
-		registry: { name: 'npm' },
+		statusNote: 'Published on npm.',
+		registry: { name: 'npm', url: 'https://www.npmjs.com/package/typescript_local_ai' },
 		repoUrl: 'https://github.com/kekko7072/typescript_local_ai',
 		license: 'MIT',
-		install: { language: 'bash', label: 'Terminal (once published)', code: 'npm install typescript_local_ai' },
+		install: { language: 'bash', label: 'Terminal', code: 'npm install typescript_local_ai' },
 		usage: {
 			language: 'svelte',
 			label: 'Chat.svelte',
@@ -415,9 +415,9 @@ else:
 			},
 			{
 				platform: 'node',
-				level: 'pending',
+				level: 'beta',
 				backend: 'Node.js native addon over rust_local_ai',
-				note: 'Written and tested on macOS against a local server; waiting for its first npm release'
+				note: 'Install @typescript_local_ai/native too; tested in CI against a local server'
 			}
 		]
 	},
