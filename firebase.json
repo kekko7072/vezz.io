@@ -18,6 +18,8 @@
   },
   "hosting": {
     "public": "build",
+    "cleanUrls": true,
+    "trailingSlash": false,
     "ignore": [
       "firebase.json",
       "**/.*",
