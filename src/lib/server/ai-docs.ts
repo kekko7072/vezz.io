@@ -23,7 +23,7 @@ function about(): string {
 
 	return [
 		`- Role: ${PERSONAL_INFO.title}`,
-		...current.map((job) => `- Current work: ${job.company} (${job.period})`),
+		...current.map((job) => `- Current work: ${job.company}, ${job.role} (${job.period})`),
 		// Grades stay on the CV page.
 		...education.map((item) => `- Education: ${item.degree.split(' · ')[0]}, ${item.institution}`),
 		`- Programming languages: ${skill('Coding')}`,
