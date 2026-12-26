@@ -25,6 +25,7 @@
 <svelte:head>
 	<title>{article.title} | vezz.io</title>
 	<meta name="description" content={article.excerpt} />
+	<link rel="alternate" type="text/markdown" href="/articles/{article.slug}.md" title="Markdown" />
 </svelte:head>
 
 <section class="article-page">
@@ -75,6 +76,12 @@
 			<div class="article-content markdown">
 				{@html parsedContent}
 			</div>
+
+			<footer class="article-footer">
+				<a href="/articles/{article.slug}.md" type="text/markdown">Markdown version</a>
+				<span aria-hidden="true">·</span>
+				<a href="/articles/llms.txt">llms.txt</a>
+			</footer>
 		</article>
 	</div>
 </section>
@@ -202,6 +209,25 @@
 		line-height: 1.75;
 		font-size: 1.125rem;
 		margin-top: 2rem;
+	}
+
+	.article-footer {
+		display: flex;
+		gap: 0.5rem;
+		margin-top: 3rem;
+		padding-top: 1.5rem;
+		border-top: 1px solid #f5f5f7;
+		font-size: 0.875rem;
+		color: #86868b;
+	}
+
+	.article-footer a {
+		color: #0066cc;
+		text-decoration: none;
+	}
+
+	.article-footer a:hover {
+		text-decoration: underline;
 	}
 
 	/* Markdown styles */

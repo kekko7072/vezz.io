@@ -7,6 +7,7 @@ import { loadArticles } from '$lib/articles';
 import { education, experiences, skills } from '$lib/data/cv';
 import { contributions, mainProject, maintainedPackages } from '$lib/data/openSource';
 import { talks } from '$lib/data/talks';
+import type { Article } from '$lib/types/article';
 import { PACKAGES } from '$lib/data/universal-local-ai';
 
 const SITE = 'https://vezz.io';
@@ -59,9 +60,8 @@ ${contributions.map((item) => link(item.project, item.url, item.summary)).join('
 
 ## Articles
 
-${loadArticles()
-	.map((article) => link(article.title, `${SITE}/articles/${article.slug}`))
-	.join('\n')}
+${link('Articles index for AI assistants', `${SITE}/articles/llms.txt`, 'every article with its Markdown source')}
+${articleLinks()}
 
 ## Talks
 
@@ -82,6 +82,52 @@ ${link('Site skill', `${SITE}/skill.md`, `answer questions about ${name} from th
 `;
 }
 
+const day = (iso: string) => iso.slice(0, 10);
+
+/** One line per published article, pointing at its Markdown source. */
+const articleLinks = () =>
+	loadArticles()
+		.map((article) =>
+			link(article.title, articleMarkdownUrl(article.slug), `${day(article.date)}. ${article.excerpt}`)
+		)
+		.join('\n');
+
+export const articleMarkdownUrl = (slug: string) => `${SITE}/articles/${slug}.md`;
+
+export function articlesLlmsTxt(): string {
+	return `# Articles by ${name}
+
+> Articles from ${PERSONAL_INFO.siteName} about ${mainProject.name}, on-device AI, Flutter and other open-source work. Each link is the article's Markdown source; the HTML page is the same URL without \`.md\`.
+
+${articleLinks()}
+
+## Optional
+
+${link('Site index', `${SITE}/llms.txt`)}
+`;
+}
+
+/** An article as a Markdown file: title, metadata and the original body. */
+export function articleMarkdown(article: Article): string {
+	const meta = [
+		`- Author: ${name}`,
+		`- Published: ${day(article.date)}`,
+		article.updatedAt ? `- Updated: ${day(article.updatedAt)}` : '',
+		article.tags.length ? `- Tags: ${article.tags.join(', ')}` : '',
+		`- HTML: ${SITE}/articles/${article.slug}`,
+		article.videoUrl ? `- Video: ${article.videoUrl}` : ''
+	].filter(Boolean);
+
+	return `# ${article.title}
+
+> ${article.excerpt}
+
+${meta.join('\n')}
+
+${article.content.trim()}
+`;
+}
+
 export function siteSkill(): string {
 	return `---
 name: vezz-io
@@ -95,6 +141,8 @@ ${about()}
 ## Where to look
 
 - Projects, articles and talks: read ${SITE}/llms.txt and follow its links.
+- Articles: read ${SITE}/articles/llms.txt; each article is also plain
+  Markdown at ${SITE}/articles/<slug>.md.
 - Which Universal Local AI package to use, or how to write code with one: read
   ${SITE}/universal-local-ai/skill.md and follow it instead of this file.
 - Package support, architecture and roadmap: read

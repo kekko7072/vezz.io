@@ -41,6 +41,25 @@ Each article gets its own URL based on the slug:
 - Slug: `"my-article"` → URL: `/articles/my-article`
 - You can copy and share these URLs directly
 
+The build also writes files for AI assistants:
+- `/articles/my-article.md`: the article as plain Markdown, with its metadata
+- `/articles/llms.txt`: every published article with date, excerpt and Markdown link
+- `/llms.txt`: the site index, which links both
+
+These are generated from the JSON files, so there is nothing extra to write.
+
+## What makes an article useful
+
+Before publishing, check that a reader can act on it:
+- **Who it is for and what problem it solves**, in the first paragraph.
+- **A working example**: the install command and a short code snippet that runs
+  with the version the article names.
+- **Facts from the source**: versions, platforms and limits checked on the
+  README, CHANGELOG or package registry, not from memory.
+- **Where to go next**: links to the repository, the package page and the docs.
+- **A clear excerpt**: one or two sentences that say what the reader will learn;
+  it is also the summary assistants see in `llms.txt`.
+
 ## Date Format
 
 Use ISO 8601 format: `YYYY-MM-DDTHH:mm:ss.sssZ`
