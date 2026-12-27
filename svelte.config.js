@@ -13,17 +13,7 @@ const config = {
 			fallback: '200.html',
 			precompress: false,
 			strict: false
-		}),
-		prerender: {
-			handleHttpError: ({ path, message }) => {
-				// TODO: the CV file is missing from static/, so this download link is broken.
-				if (decodeURI(path) === '/Francesco Vezzani.pdf.webp') {
-					console.warn(`Broken link: ${message}`);
-					return;
-				}
-				throw new Error(message);
-			}
-		}
+		})
 	}
 };
 

@@ -1,6 +1,9 @@
 <script lang="ts">
 	import type { TabType } from '$lib/types/cv';
 	import { experiences, education, skills } from '$lib/data/cv';
+	import { PERSONAL_INFO } from '$lib/constants/personal';
+
+	const linkedIn = PERSONAL_INFO.socialLinks.find((link) => link.name === 'LinkedIn');
 
 	let selectedTab: TabType = 'experience';
 </script>
@@ -113,8 +116,9 @@
 		</div>
 
 		<div class="download-section">
-			<a href="/Francesco%20Vezzani.pdf.webp" download="Francesco-Vezzani-CV.pdf.webp" class="download-btn" target="_blank" rel="noopener noreferrer">
-				Download Curriculum
+			<p class="download-note">I don't share my curriculum as a download. Want to know more? Write me on LinkedIn.</p>
+			<a href={linkedIn?.url} class="download-btn" target="_blank" rel="me noopener noreferrer">
+				Write me on LinkedIn
 			</a>
 		</div>
 	</div>
@@ -344,6 +348,11 @@
 	.download-section {
 		text-align: center;
 		margin-top: 4rem;
+	}
+
+	.download-note {
+		margin-bottom: 1rem;
+		color: #86868b;
 	}
 
 	.download-btn {
