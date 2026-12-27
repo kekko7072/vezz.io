@@ -5,7 +5,7 @@
 import { PERSONAL_INFO } from '$lib/constants/personal';
 import { loadArticles } from '$lib/articles';
 import { education, experiences, skills } from '$lib/data/cv';
-import { contributions, mainProject, maintainedPackages } from '$lib/data/openSource';
+import { contributions, doppio, mainProject, maintainedPackages } from '$lib/data/openSource';
 import { talks } from '$lib/data/talks';
 import type { Article } from '$lib/types/article';
 import { PACKAGES } from '$lib/data/universal-local-ai';
@@ -55,6 +55,7 @@ ${PACKAGES.filter((pkg) => pkg.status !== 'planned')
 
 ## Other open source
 
+${link(doppio.name, `${doppio.href}llms.txt`, doppio.tagline)}
 ${maintainedPackages.map((pkg) => link(pkg.name, pkg.url, pkg.description)).join('\n')}
 ${contributions.map((item) => link(item.project, item.url, item.summary)).join('\n')}
 

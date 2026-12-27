@@ -32,6 +32,14 @@ export const mainProject = {
 	repoUrl: 'https://github.com/kekko7072/universal_local_ai'
 };
 
+/** Doppio has its own site, so the home page only links to it. */
+export const doppio = {
+	name: 'Doppio',
+	tagline:
+		'The Universal USB: a tiny dongle that turns your phone, or your AI agent, into a real USB keyboard, trackpad or gamepad. In development.',
+	href: 'https://doppio.vezz.io/'
+};
+
 const pr = (repo: string, number: number, title: string, status: ContributionStatus = 'merged'): ContributionItem => ({
 	kind: 'pr',
 	number,
