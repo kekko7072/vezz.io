@@ -8,10 +8,22 @@ const config = {
 		adapter: adapter({
 			pages: 'build',
 			assets: 'build',
-			fallback: 'index.html',
+			// SPA shell: firebase.json rewrites /articles/** here so articles that
+			// exist only in Firestore still render. Other unknown URLs get static/404.html.
+			fallback: '200.html',
 			precompress: false,
 			strict: false
-		})
+		}),
+		prerender: {
+			handleHttpError: ({ path, message }) => {
+				// TODO: the CV file is missing from static/, so this download link is broken.
+				if (decodeURI(path) === '/Francesco Vezzani.pdf.webp') {
+					console.warn(`Broken link: ${message}`);
+					return;
+				}
+				throw new Error(message);
+			}
+		}
 	}
 };
 

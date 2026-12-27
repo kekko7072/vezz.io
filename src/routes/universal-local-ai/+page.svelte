@@ -4,6 +4,7 @@
 	import EcosystemDiagram from '$lib/components/ula/EcosystemDiagram.svelte';
 	import PackageCard from '$lib/components/ula/PackageCard.svelte';
 	import PlatformMatrix from '$lib/components/ula/PlatformMatrix.svelte';
+	import Seo from '$lib/components/Seo.svelte';
 	import { ECOSYSTEM, PACKAGES, UPDATE_STEPS } from '$lib/data/universal-local-ai';
 
 	const verifiedOn = new Date(ECOSYSTEM.verifiedOn).toLocaleDateString('en-US', {
@@ -13,10 +14,11 @@
 	});
 </script>
 
-<svelte:head>
-	<title>{ECOSYSTEM.name}: {ECOSYSTEM.tagline} | vezz.io</title>
-	<meta name="description" content={ECOSYSTEM.description} />
-</svelte:head>
+<Seo
+	title="{ECOSYSTEM.name}: {ECOSYSTEM.tagline} | Francesco Vezzani"
+	description={ECOSYSTEM.description}
+	path="/universal-local-ai"
+/>
 
 <Navigation standalone current="universal-local-ai" />
 

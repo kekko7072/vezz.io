@@ -31,8 +31,9 @@
 			</button>
 		</div>
 
+		<!-- All panels stay in the HTML so search engines can read the whole CV. -->
 		<div class="content">
-			{#if selectedTab === 'experience'}
+			<div hidden={selectedTab !== 'experience'}>
 				<div class="items">
 					{#each experiences as exp}
 						<div class="item">
@@ -59,7 +60,8 @@
 						</div>
 					{/each}
 				</div>
-			{:else if selectedTab === 'education'}
+			</div>
+			<div hidden={selectedTab !== 'education'}>
 				<div class="items">
 					{#each education as edu}
 						<div class="item education-item">
@@ -93,7 +95,8 @@
 						</div>
 					{/each}
 				</div>
-			{:else if selectedTab === 'skills'}
+			</div>
+			<div hidden={selectedTab !== 'skills'}>
 				<div class="skills-grid">
 					{#each skills as skillGroup}
 						<div class="skill-group">
@@ -106,7 +109,7 @@
 						</div>
 					{/each}
 				</div>
-			{/if}
+			</div>
 		</div>
 
 		<div class="download-section">

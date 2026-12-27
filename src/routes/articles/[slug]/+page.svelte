@@ -1,6 +1,8 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { browser } from '$app/environment';
+	import Seo from '$lib/components/Seo.svelte';
+	import { articleJsonLd } from '$lib/utils/structured-data';
 	import type { PageData } from './$types';
 
 	export let data: PageData;
@@ -22,9 +24,18 @@
 	});
 </script>
 
+<Seo
+	title="{article.title} | Francesco Vezzani"
+	description={article.excerpt}
+	path="/articles/{article.slug}"
+	type="article"
+	image={article.imageUrl}
+	imageAlt={article.imageUrl ? article.title : undefined}
+	publishedTime={article.date}
+	jsonLd={articleJsonLd(article)}
+/>
+
 <svelte:head>
-	<title>{article.title} | vezz.io</title>
-	<meta name="description" content={article.excerpt} />
 	<link rel="alternate" type="text/markdown" href="/articles/{article.slug}.md" title="Markdown" />
 </svelte:head>
 
@@ -47,6 +58,7 @@
 							<span class="tech-tag">{tag}</span>
 						{/each}
 					</div>
+					<a class="article-author" href="/" rel="author">Francesco Vezzani</a>
 					<time class="article-date" datetime={article.date}>
 						{new Date(article.date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
 					</time>
@@ -362,7 +374,13 @@
 		width: 100%;
 	}
 
+	.article-author {
+		color: inherit;
+		font-size: 0.9rem;
+	}
+
 	:global(.markdown img) {
+		display: block;
 		max-width: 100%;
 		height: auto;
 		border-radius: 8px;

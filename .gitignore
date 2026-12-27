@@ -5,6 +5,7 @@ node_modules
 /package
 .env
 .env.*
+/.envrc
 !.env.example
 service-account.json
 vite.config.js.timestamp-*

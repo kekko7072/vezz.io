@@ -7,7 +7,18 @@
 	import OpenSourceSection from '$lib/components/OpenSourceSection.svelte';
 	import CVSection from '$lib/components/CVSection.svelte';
 	import Footer from '$lib/components/Footer.svelte';
+	import Seo from '$lib/components/Seo.svelte';
+	import { PERSONAL_INFO } from '$lib/constants/personal';
+	import { profileJsonLd } from '$lib/utils/structured-data';
 </script>
+
+<Seo
+	title={PERSONAL_INFO.seoTitle}
+	description={PERSONAL_INFO.seoDescription}
+	path="/"
+	type="profile"
+	jsonLd={profileJsonLd}
+/>
 
 <Navigation />
 

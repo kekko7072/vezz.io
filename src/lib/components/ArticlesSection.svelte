@@ -1,15 +1,14 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { loadArticleSummaries } from '$lib/articles/api';
+	import { bundledSummaries, loadArticleSummaries } from '$lib/articles/api';
 	import { getYouTubeId } from '$lib/utils/youtube';
 	import type { ArticleSummary } from '$lib/types/article';
 
-	let articles: ArticleSummary[] = [];
-	let loading = true;
+	// Rendered into the static HTML, then refreshed from the API.
+	let articles: ArticleSummary[] = bundledSummaries();
 
 	onMount(async () => {
 		articles = await loadArticleSummaries();
-		loading = false;
 	});
 </script>
 
@@ -20,9 +19,7 @@
 			<p class="section-subtitle">Random thoughts, project updates, and things I've learned</p>
 		</div>
 
-		{#if loading}
-			<p class="articles-status">Loading articles...</p>
-		{:else if articles.length === 0}
+		{#if articles.length === 0}
 			<p class="articles-status">No published articles yet.</p>
 		{:else}
 			<div class="articles-grid">

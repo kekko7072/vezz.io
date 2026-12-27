@@ -33,7 +33,8 @@
 								src={PERSONAL_INFO.profileImage.src}
 								alt={PERSONAL_INFO.profileImage.alt}
 								class="profile-image"
-								loading="lazy"
+								width="275"
+								height="275"
 							/>
 						</div>
 					</div>
@@ -52,7 +53,7 @@
 				<a
 					href={link.url}
 					target="_blank"
-					rel="noopener noreferrer"
+					rel="me noopener noreferrer"
 					class="social-link"
 				>
 					{link.name}
