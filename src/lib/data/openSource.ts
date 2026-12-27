@@ -111,7 +111,8 @@ export const maintainedPackages: MaintainedPackage[] = [
 	{
 		name: 'dart_rl',
 		url: 'https://pub.dev/packages/dart_rl',
-		description: 'Reinforcement learning algorithms (Q-Learning, SARSA, Expected SARSA) in pure Dart.'
+		description:
+			'Reinforcement learning in pure Dart: Q-Learning, SARSA, Expected SARSA and Contextual Thompson Sampling for ranking and recommendations.'
 	},
 	{
 		name: 'garld',
