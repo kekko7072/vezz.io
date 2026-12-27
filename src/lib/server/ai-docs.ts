@@ -53,9 +53,12 @@ ${PACKAGES.filter((pkg) => pkg.status !== 'planned')
 	.map((pkg) => link(pkg.name, `${SITE}/universal-local-ai/${pkg.slug}`, pkg.summary))
 	.join('\n')}
 
+## Source-available
+
+${link(doppio.name, `${doppio.href}llms.txt`, `${doppio.tagline} ${doppio.license}`)}
+
 ## Other open source
 
-${link(doppio.name, `${doppio.href}llms.txt`, doppio.tagline)}
 ${maintainedPackages.map((pkg) => link(pkg.name, pkg.url, pkg.description)).join('\n')}
 ${contributions.map((item) => link(item.project, item.url, item.summary)).join('\n')}
 

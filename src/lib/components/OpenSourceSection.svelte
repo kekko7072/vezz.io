@@ -13,9 +13,9 @@
 			<span class="main-project-tagline">{mainProject.tagline}</span>
 		</a>
 		<a class="main-project" href={doppio.href}>
-			<span class="main-project-label">New project</span>
+			<span class="main-project-label">New project · source-available</span>
 			<span class="main-project-name">{doppio.name} <span aria-hidden="true">→</span></span>
-			<span class="main-project-tagline">{doppio.tagline}</span>
+			<span class="main-project-tagline">{doppio.tagline} {doppio.license}</span>
 		</a>
 
 		{#if contributions.length === 0}

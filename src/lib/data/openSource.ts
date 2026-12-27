@@ -32,11 +32,15 @@ export const mainProject = {
 	repoUrl: 'https://github.com/kekko7072/universal_local_ai'
 };
 
-/** Doppio has its own site, so the home page only links to it. */
+/**
+ * Doppio has its own site, so the home page only links to it. It is
+ * source-available (PolyForm Noncommercial 1.0.0), not open source.
+ */
 export const doppio = {
 	name: 'Doppio',
 	tagline:
 		'The Universal USB: a tiny dongle that turns your phone, or your AI agent, into a real USB keyboard, trackpad or gamepad. In development.',
+	license: 'Source-available: free for noncommercial use (PolyForm Noncommercial 1.0.0).',
 	href: 'https://doppio.vezz.io/'
 };
 
