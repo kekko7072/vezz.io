@@ -5,7 +5,7 @@
 import { PERSONAL_INFO } from '$lib/constants/personal';
 import { loadArticles } from '$lib/articles';
 import { education, experiences, skills } from '$lib/data/cv';
-import { contributions, mainProject, maintainedPackages } from '$lib/data/openSource';
+import { contributions, doppio, mainProject, maintainedPackages } from '$lib/data/openSource';
 import { talks } from '$lib/data/talks';
 import type { Article } from '$lib/types/article';
 import { PACKAGES } from '$lib/data/universal-local-ai';
@@ -52,6 +52,10 @@ ${link('Agent skill', `${SITE}/universal-local-ai/skill.md`, 'choose a package, 
 ${PACKAGES.filter((pkg) => pkg.status !== 'planned')
 	.map((pkg) => link(pkg.name, `${SITE}/universal-local-ai/${pkg.slug}`, pkg.summary))
 	.join('\n')}
+
+## Source-available
+
+${link(doppio.name, `${doppio.href}llms.txt`, `${doppio.tagline} ${doppio.license}`)}
 
 ## Other open source
 
