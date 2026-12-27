@@ -4,6 +4,7 @@
 	import CodeBlock from '$lib/components/ula/CodeBlock.svelte';
 	import PlatformMatrix from '$lib/components/ula/PlatformMatrix.svelte';
 	import StatusPill from '$lib/components/ula/StatusPill.svelte';
+	import Seo from '$lib/components/Seo.svelte';
 	import { ECOSYSTEM, PACKAGES } from '$lib/data/universal-local-ai';
 	import type { PageData } from './$types';
 
@@ -13,10 +14,11 @@
 	$: others = PACKAGES.filter((other) => other.slug !== pkg.slug);
 </script>
 
-<svelte:head>
-	<title>{pkg.name} · {ECOSYSTEM.name} | vezz.io</title>
-	<meta name="description" content={pkg.summary} />
-</svelte:head>
+<Seo
+	title="{pkg.name} · {ECOSYSTEM.name} | Francesco Vezzani"
+	description={pkg.summary}
+	path="/universal-local-ai/{pkg.slug}"
+/>
 
 <Navigation standalone current="universal-local-ai" />
 

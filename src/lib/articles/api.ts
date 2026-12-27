@@ -1,4 +1,4 @@
-import { browser } from '$app/environment';
+import { browser, building } from '$app/environment';
 import type { Article, ArticleSummary } from '$lib/types/article';
 import { getArticleBySlug, loadArticles } from './index';
 
@@ -70,7 +70,8 @@ function isArticle(value: unknown): value is Article {
 	return isArticleSummary(value) && typeof (value as Article).content === 'string';
 }
 
-function bundledSummaries(): ArticleSummary[] {
+/** Articles shipped with the site: prerendered into the HTML, and the fallback when the API has none. */
+export function bundledSummaries(): ArticleSummary[] {
 	return loadArticles().map(toSummary);
 }
 
@@ -113,6 +114,9 @@ export async function loadArticleBySlug(
 	slug: string,
 	fetcher: typeof fetch = fetch
 ): Promise<Article | undefined> {
+	// The API does not exist while prerendering.
+	if (building) return getArticleBySlug(slug);
+
 	const cacheKey = `${ARTICLE_CACHE_PREFIX}${slug}`;
 	const cached = readCache<Article>(cacheKey);
 	if (cached) return cached;
