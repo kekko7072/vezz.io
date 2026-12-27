@@ -2,7 +2,9 @@ import { browser } from '$app/environment';
 import type { Article, ArticleSummary } from '$lib/types/article';
 import { getArticleBySlug, loadArticles } from './index';
 
-const ARTICLES_CACHE_KEY = 'vezz:articles:index:v1';
+// v2: v1 entries may hold the empty list the API returned before bundled
+// articles were merged in.
+const ARTICLES_CACHE_KEY = 'vezz:articles:index:v2';
 const ARTICLE_CACHE_PREFIX = 'vezz:articles:detail:v1:';
 const CACHE_TTL_MS = 5 * 60 * 1000;
 
@@ -72,6 +74,17 @@ function bundledSummaries(): ArticleSummary[] {
 	return loadArticles().map(toSummary);
 }
 
+/**
+ * Bundled JSON articles plus the API's, newest first. The API can be empty or
+ * behind the repository (Firestore is seeded separately), so it never hides a
+ * bundled article; an API article with the same slug replaces the bundled one.
+ */
+function mergeSummaries(remote: ArticleSummary[]): ArticleSummary[] {
+	const bySlug = new Map(bundledSummaries().map((article) => [article.slug, article]));
+	for (const article of remote) bySlug.set(article.slug, article);
+	return [...bySlug.values()].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+}
+
 export async function loadArticleSummaries(fetcher: typeof fetch = fetch): Promise<ArticleSummary[]> {
 	const cached = readCache<ArticleSummary[]>(ARTICLES_CACHE_KEY);
 	if (cached) return cached;
@@ -83,7 +96,7 @@ export async function loadArticleSummaries(fetcher: typeof fetch = fetch): Promi
 
 		if (response.ok) {
 			const data = (await response.json()) as { articles?: unknown };
-			const articles = Array.isArray(data.articles) ? data.articles.filter(isArticleSummary) : [];
+			const articles = mergeSummaries(Array.isArray(data.articles) ? data.articles.filter(isArticleSummary) : []);
 			writeCache(ARTICLES_CACHE_KEY, articles);
 			return articles;
 		}
